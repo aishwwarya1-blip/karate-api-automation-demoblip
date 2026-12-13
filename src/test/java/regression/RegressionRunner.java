@@ -36,6 +36,7 @@ class RegressionRunner {
         Results results = Runner.path("classpath:regression")
                 .tags("~@ignore")
                 .outputCucumberJson(true)
+                .reportDir("target/karate-reports-regression") // own folder, so it doesn't overwrite ApiTest's report
                 .parallel(5);
         assertEquals(0, results.getFailCount(), results.getErrorMessages());
     }

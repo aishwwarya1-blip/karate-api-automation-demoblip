@@ -17,9 +17,14 @@ jobs:
           cache: maven
       - name: Run Karate tests
         run: mvn -B test
+      - name: Run Vaccine Clinic regression suite
+        if: always()
+        run: mvn -B test -Dtest=RegressionRunner
       - name: Upload Karate report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: karate-reports
-          path: target/karate-reports
+          path: |
+            target/karate-reports
+            target/karate-reports-regression
