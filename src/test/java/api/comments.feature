@@ -20,4 +20,4 @@ Feature: End-to-end flow with a reusable helper feature
     When method get
     Then status 200
     And match response == '#[5]'
-    And match each response.postId == 2
+    And match each response[*].postId == 2
